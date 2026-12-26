@@ -1,0 +1,18 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: unzip BezelBounce.zip
+      - run: bash gradlew assembleDebug
+        working-directory: BezelBounce
+      - uses: actions/upload-artifact@v6
+        with:
+          name: BezelBounce-apk
+          path: BezelBounce/app/build/outputs/apk/debug/app-debug.apk
